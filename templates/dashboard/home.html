@@ -1,0 +1,96 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="hero text-center">
+    <div class="container">
+        <h1 class="display-4 fw-bold mb-3">Machine Learning Models</h1>
+        <p class="lead mb-0 opacity-75">Select a model below to make predictions using your own data.</p>
+    </div>
+</div>
+
+<div class="container pb-5">
+    <div class="row row-cols-1 row-cols-md-2 row-cols-lg-3 g-4">
+        
+        <!-- MLR -->
+        <div class="col">
+            <div class="card h-100">
+                <div class="card-header d-flex justify-content-between align-items-center">
+                    House Price Prediction
+                    <span class="badge badge-regression rounded-pill">Regression</span>
+                </div>
+                <div class="card-body">
+                    <p class="card-text text-muted">Predict house prices based on Area, number of Bedrooms, and house Age. (Multiple Linear Regression)</p>
+                </div>
+                <div class="card-footer bg-transparent border-0 pb-3">
+                    <a href="{% url 'predict_mlr' %}" class="btn btn-outline-primary w-100">Try Model</a>
+                </div>
+            </div>
+        </div>
+
+        <!-- SLR -->
+        <div class="col">
+            <div class="card h-100">
+                <div class="card-header d-flex justify-content-between align-items-center">
+                    Hospital Bill Prediction
+                    <span class="badge badge-regression rounded-pill">Regression</span>
+                </div>
+                <div class="card-body">
+                    <p class="card-text text-muted">Estimate total hospital bills based solely on the number of Days admitted. (Simple Linear Regression)</p>
+                </div>
+                <div class="card-footer bg-transparent border-0 pb-3">
+                    <a href="{% url 'predict_slr' %}" class="btn btn-outline-primary w-100">Try Model</a>
+                </div>
+            </div>
+        </div>
+
+        <!-- PR -->
+        <div class="col">
+            <div class="card h-100">
+                <div class="card-header d-flex justify-content-between align-items-center">
+                    Car Resale Pricing
+                    <span class="badge badge-regression rounded-pill">Regression</span>
+                </div>
+                <div class="card-body">
+                    <p class="card-text text-muted">Estimate a car's resale value using polynomial features based on vehicle Age. (Polynomial Regression)</p>
+                </div>
+                <div class="card-footer bg-transparent border-0 pb-3">
+                    <a href="{% url 'predict_pr' %}" class="btn btn-outline-primary w-100">Try Model</a>
+                </div>
+            </div>
+        </div>
+
+        <!-- LR -->
+        <div class="col">
+            <div class="card h-100">
+                <div class="card-header d-flex justify-content-between align-items-center">
+                    Student Placement
+                    <span class="badge badge-classification rounded-pill">Classification</span>
+                </div>
+                <div class="card-body">
+                    <p class="card-text text-muted">Predict if a student will be Placed based on CGPA, Internships, Projects, and Communication skills. (Logistic Regression)</p>
+                </div>
+                <div class="card-footer bg-transparent border-0 pb-3">
+                    <a href="{% url 'predict_lr' %}" class="btn btn-outline-primary w-100">Try Model</a>
+                </div>
+            </div>
+        </div>
+
+        <!-- KNN -->
+        <div class="col">
+            <div class="card h-100">
+                <div class="card-header d-flex justify-content-between align-items-center">
+                    Student Performance
+                    <span class="badge badge-classification rounded-pill">Classification</span>
+                </div>
+                <div class="card-body">
+                    <p class="card-text text-muted">Classify if a student will Pass or Fail based on Study Hours, Attendance, Assignments, and Internal Marks. (KNN)</p>
+                </div>
+                <div class="card-footer bg-transparent border-0 pb-3">
+                    <a href="{% url 'predict_knn' %}" class="btn btn-outline-primary w-100">Try Model</a>
+                </div>
+            </div>
+        </div>
+
+    </div>
+</div>
+{% endblock %}

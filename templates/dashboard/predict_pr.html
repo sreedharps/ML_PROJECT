@@ -1,0 +1,31 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="container mt-5">
+    <div class="row justify-content-center">
+        <div class="col-md-6">
+            <div class="card shadow-sm">
+                <div class="card-header bg-primary text-white">
+                    <h5 class="mb-0">Polynomial Regression (Car Resale)</h5>
+                </div>
+                <div class="card-body">
+                    <form method="POST">
+                        {% csrf_token %}
+                        <div class="mb-3">
+                            <label for="car_age" class="form-label">Car Age (Years)</label>
+                            <input type="number" step="0.1" class="form-control" id="car_age" name="car_age" required value="{{ request.POST.car_age }}">
+                        </div>
+                        <button type="submit" class="btn btn-primary w-100">Estimate Resale Price</button>
+                    </form>
+                    
+                    {% if prediction is not None %}
+                        <div class="alert alert-success mt-4 mb-0" role="alert">
+                            <h4 class="alert-heading text-center">Estimated Price: <strong>₹{{ prediction|floatformat:2 }}</strong></h4>
+                        </div>
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
